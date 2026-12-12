@@ -2,9 +2,10 @@
 
 # Mobile XR samples
 
-Two small, complete Android XR apps. One fills a room, the other fits in the corner of your eye.
+Three small, complete Android XR apps. One fills a room, one furnishes it, and one fits in the corner
+of your eye.
 
-<img src="docs/banner.png" alt="Left: Saturn floating between curved panels in a starfield. Right: a recipe step with a running timer on display glasses." width="900">
+<img src="docs/banner.png" alt="Left: Saturn floating between curved panels in a starfield. Middle: a virtual cactus on a real table, with a snake plant and a monstera on the floor. Right: a recipe step with a running timer on display glasses." width="900">
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
 ![Android XR](https://img.shields.io/badge/Android_XR-3DDC84?logo=android&logoColor=white)
@@ -12,14 +13,14 @@ Two small, complete Android XR apps. One fills a room, the other fits in the cor
 
 </div>
 
-| | [Orrery](orrery) | [Mise](mise) |
-|---|---|---|
-| **What** | Planets you can walk around | A recipe while your hands are busy |
-| **Runs on** | XR headsets, and phones and tablets in 2D | Display glasses paired with a phone |
-| **Built with** | Compose for XR, SceneCore | Compose Glimmer, Jetpack Projected |
-| **You control it with** | Gaze and pinch | Taps and swipes on the temple, or your voice |
+| | [Orrery](orrery) | [Sprig](sprig) | [Mise](mise) |
+|---|---|---|---|
+| **What** | Planets you can walk around | Houseplants on your real furniture | A recipe while your hands are busy |
+| **Runs on** | XR headsets, and phones and tablets in 2D | XR headsets | Display glasses paired with a phone |
+| **Built with** | Compose for XR, SceneCore | ARCore for Jetpack XR, SceneCore, Compose for XR | Compose Glimmer, Jetpack Projected |
+| **You control it with** | Gaze and pinch | Gaze and pinch | Taps and swipes on the temple, or your voice |
 
-Both run on emulators, so you can try them without owning a headset or glasses.
+All three run on emulators, so you can try them without owning a headset or glasses.
 
 ## Orrery
 
@@ -32,6 +33,18 @@ Worth a look in the code: curved spatial panels, an orbiter toolbar, glTF models
 custom environments, and one app that works in Full Space, Home Space and on a phone.
 
 **[Read more about Orrery →](orrery)**
+
+## Sprig
+
+Pick a plant, point at a table or the floor, and pinch to put it down. It stays on that spot when you
+walk around it, and it is still there when you open the app again. Pinch it to water it, and it grows.
+
+<img src="sprig/docs/room.jpg" alt="A living room with a virtual cactus and echeveria on the coffee table, a snake plant and a monstera on the floor, and a panel to pick plants from" width="900">
+
+Worth a look in the code: finding real tables and floors, pinching an exact spot on them, anchors that
+outlive the app, and growing one part of a glTF model while the rest stays as it is.
+
+**[Read more about Sprig →](sprig)**
 
 ## Mise
 
@@ -57,18 +70,20 @@ One Gradle project, one module per app:
 
     mobile-xr-samples
     ├── orrery    headset app
+    ├── sprig     headset app that senses the room
     ├── mise      glasses and phone app
     └── gradle    shared versions
 
-Open the folder in Android Studio and pick `orrery` or `mise` from the run menu, or use the command
-line:
+Open the folder in Android Studio and pick `orrery`, `sprig` or `mise` from the run menu, or use the
+command line:
 
     git clone https://github.com/RahulSDeshpande/mobile-xr-samples.git
     cd mobile-xr-samples
     ./gradlew :orrery:installDebug
+    ./gradlew :sprig:installDebug
     ./gradlew :mise:installDebug
 
-    ./gradlew testDebugUnitTest lintDebug    # check both
+    ./gradlew testDebugUnitTest lintDebug    # check them all
 
 You need JDK 17 or newer; the one inside Android Studio works. Each app's README lists the emulator
 images it was checked with.
@@ -84,6 +99,7 @@ command line with `avdmanager`, and go in the device's `config.ini`.
 | Glasses stay black after pairing | `hw.camera.back=virtualscene`, then press the glasses' display button |
 | Phone has no Glasses app to pair with | Use a Google Play *Canary* phone image; others contain only a stub |
 | `adb shell input tap` does nothing in a headset | It does not reach spatial panels; use the emulator window |
+| You need to script a headset with no window | Start it with `-grpc 8556`, then send `mouse_event` and `xr_head_movement_event` from [`emulator_controller.proto`](https://android.googlesource.com/platform/external/qemu/+/refs/heads/emu-master-dev/android/android-grpc/services/emulator-controller/proto/emulator_controller.proto) |
 
 ## Good to know
 
