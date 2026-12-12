@@ -1,0 +1,613 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		17338B0578238B81DAB36E57 /* planet_uranus.webp in Resources */ = {isa = PBXBuildFile; fileRef = 560C7377ED3AD9D21F66CCC3 /* planet_uranus.webp */; };
+		1CD76C940E74D984142402E2 /* venus.glb in Resources */ = {isa = PBXBuildFile; fileRef = 2B2733CBCF718DD7F2BB8C35 /* venus.glb */; };
+		239242EEA98461026372BE90 /* jupiter.glb in Resources */ = {isa = PBXBuildFile; fileRef = 6ED9B0B01429F34BDC43CCC7 /* jupiter.glb */; };
+		29CBB19C3623619103A1743F /* uranus.glb in Resources */ = {isa = PBXBuildFile; fileRef = 9FAB2A69481D340907ABC387 /* uranus.glb */; };
+		2AC3B4E5B8079096A32C9856 /* planet_mercury.webp in Resources */ = {isa = PBXBuildFile; fileRef = C358B6F44EA17789F014D742 /* planet_mercury.webp */; };
+		38AD1A14D30FD5DF431D05BC /* saturn.glb in Resources */ = {isa = PBXBuildFile; fileRef = A668B22630D5138CCA3B685D /* saturn.glb */; };
+		485AB57FA96847C7BCD3F7FE /* neptune.glb in Resources */ = {isa = PBXBuildFile; fileRef = A44FD98A7C792D4DFBBBC4E5 /* neptune.glb */; };
+		664F2E3470122092284A7E36 /* planet_mars.webp in Resources */ = {isa = PBXBuildFile; fileRef = 40C1238B2E907909AEBDDB1D /* planet_mars.webp */; };
+		7567B2AF268324900EFEFDC9 /* planet_jupiter.webp in Resources */ = {isa = PBXBuildFile; fileRef = 1017457AC1B2A03A993BC41C /* planet_jupiter.webp */; };
+		7902089A72C3E879D203C194 /* mars.glb in Resources */ = {isa = PBXBuildFile; fileRef = 7790961E33A7A0CDF49664ED /* mars.glb */; };
+		795461AE2200121AC76C024B /* planet_earth.webp in Resources */ = {isa = PBXBuildFile; fileRef = B952F115A4483D32C7A6D023 /* planet_earth.webp */; };
+		81234D2293386D2169F40E62 /* mercury.glb in Resources */ = {isa = PBXBuildFile; fileRef = A320F68501783B697DA3A2C8 /* mercury.glb */; };
+		A5641399BCDF0D8A968A38CB /* planet_saturn.webp in Resources */ = {isa = PBXBuildFile; fileRef = AB94FA2AE4F7F2640954DFA1 /* planet_saturn.webp */; };
+		B37E676D515800CF2DE41B6E /* starfield.glb in Resources */ = {isa = PBXBuildFile; fileRef = 5BAA0AB20F6D46768F48BB44 /* starfield.glb */; };
+		BFF06E91A813932D5DE51D69 /* earth.glb in Resources */ = {isa = PBXBuildFile; fileRef = 8D57609983924AC1EB41433F /* earth.glb */; };
+		C2AEF5400D14FF831B74B481 /* planet_venus.webp in Resources */ = {isa = PBXBuildFile; fileRef = BF2EF52B4414451FA2041873 /* planet_venus.webp */; };
+		F789A1F9D278B7F0E2E770FC /* planet_neptune.webp in Resources */ = {isa = PBXBuildFile; fileRef = B6DAE43DD3E9FA72D79124FC /* planet_neptune.webp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		11C361ABA9373DB157D3E86B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2CD8FBA97F0C656DFD9E9E48 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 97385F310A6FA467CADFDD31;
+			remoteInfo = Orrery;
+		};
+		E3DE7E950AA1F4FE1D686AB4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2CD8FBA97F0C656DFD9E9E48 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 97385F310A6FA467CADFDD31;
+			remoteInfo = Orrery;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1017457AC1B2A03A993BC41C /* planet_jupiter.webp */ = {isa = PBXFileReference; path = planet_jupiter.webp; sourceTree = "<group>"; };
+		2B2733CBCF718DD7F2BB8C35 /* venus.glb */ = {isa = PBXFileReference; path = venus.glb; sourceTree = "<group>"; };
+		40C1238B2E907909AEBDDB1D /* planet_mars.webp */ = {isa = PBXFileReference; path = planet_mars.webp; sourceTree = "<group>"; };
+		5276D3C95128677BC8D26E29 /* OrreryTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = OrreryTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		548DC4F2EC3AE824E69609C1 /* Orrery.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Orrery.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		560C7377ED3AD9D21F66CCC3 /* planet_uranus.webp */ = {isa = PBXFileReference; path = planet_uranus.webp; sourceTree = "<group>"; };
+		5BAA0AB20F6D46768F48BB44 /* starfield.glb */ = {isa = PBXFileReference; path = starfield.glb; sourceTree = "<group>"; };
+		6ED9B0B01429F34BDC43CCC7 /* jupiter.glb */ = {isa = PBXFileReference; path = jupiter.glb; sourceTree = "<group>"; };
+		7790961E33A7A0CDF49664ED /* mars.glb */ = {isa = PBXFileReference; path = mars.glb; sourceTree = "<group>"; };
+		83F6376AB40D866F2BBD46E8 /* OrreryUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = OrreryUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D57609983924AC1EB41433F /* earth.glb */ = {isa = PBXFileReference; path = earth.glb; sourceTree = "<group>"; };
+		9FAB2A69481D340907ABC387 /* uranus.glb */ = {isa = PBXFileReference; path = uranus.glb; sourceTree = "<group>"; };
+		A320F68501783B697DA3A2C8 /* mercury.glb */ = {isa = PBXFileReference; path = mercury.glb; sourceTree = "<group>"; };
+		A44FD98A7C792D4DFBBBC4E5 /* neptune.glb */ = {isa = PBXFileReference; path = neptune.glb; sourceTree = "<group>"; };
+		A668B22630D5138CCA3B685D /* saturn.glb */ = {isa = PBXFileReference; path = saturn.glb; sourceTree = "<group>"; };
+		AB94FA2AE4F7F2640954DFA1 /* planet_saturn.webp */ = {isa = PBXFileReference; path = planet_saturn.webp; sourceTree = "<group>"; };
+		B6DAE43DD3E9FA72D79124FC /* planet_neptune.webp */ = {isa = PBXFileReference; path = planet_neptune.webp; sourceTree = "<group>"; };
+		B952F115A4483D32C7A6D023 /* planet_earth.webp */ = {isa = PBXFileReference; path = planet_earth.webp; sourceTree = "<group>"; };
+		BF2EF52B4414451FA2041873 /* planet_venus.webp */ = {isa = PBXFileReference; path = planet_venus.webp; sourceTree = "<group>"; };
+		C358B6F44EA17789F014D742 /* planet_mercury.webp */ = {isa = PBXFileReference; path = planet_mercury.webp; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		17864FB3FBA9662F401A9316 /* Orrery */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = Orrery;
+			sourceTree = "<group>";
+		};
+		199290FAB9FF6C78ACB0F4C4 /* OrreryTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = OrreryTests;
+			sourceTree = "<group>";
+		};
+		9510756BACDB8FE0B7F39816 /* OrreryUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = OrreryUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXGroup section */
+		48A73D48458C76A43EDBE5AB /* models */ = {
+			isa = PBXGroup;
+			children = (
+				8D57609983924AC1EB41433F /* earth.glb */,
+				6ED9B0B01429F34BDC43CCC7 /* jupiter.glb */,
+				7790961E33A7A0CDF49664ED /* mars.glb */,
+				A320F68501783B697DA3A2C8 /* mercury.glb */,
+				A44FD98A7C792D4DFBBBC4E5 /* neptune.glb */,
+				A668B22630D5138CCA3B685D /* saturn.glb */,
+				9FAB2A69481D340907ABC387 /* uranus.glb */,
+				2B2733CBCF718DD7F2BB8C35 /* venus.glb */,
+			);
+			name = models;
+			path = ../orrery/src/main/assets/models;
+			sourceTree = "<group>";
+		};
+		589AF1B2FD7D75FFE422FED1 = {
+			isa = PBXGroup;
+			children = (
+				7CA8338D33AD9F5CE5D423C3 /* drawable-nodpi */,
+				87591B3A495B081B8961977B /* environments */,
+				48A73D48458C76A43EDBE5AB /* models */,
+				17864FB3FBA9662F401A9316 /* Orrery */,
+				199290FAB9FF6C78ACB0F4C4 /* OrreryTests */,
+				9510756BACDB8FE0B7F39816 /* OrreryUITests */,
+				C5C07A8FC5BE0545B6A681B7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7CA8338D33AD9F5CE5D423C3 /* drawable-nodpi */ = {
+			isa = PBXGroup;
+			children = (
+				B952F115A4483D32C7A6D023 /* planet_earth.webp */,
+				1017457AC1B2A03A993BC41C /* planet_jupiter.webp */,
+				40C1238B2E907909AEBDDB1D /* planet_mars.webp */,
+				C358B6F44EA17789F014D742 /* planet_mercury.webp */,
+				B6DAE43DD3E9FA72D79124FC /* planet_neptune.webp */,
+				AB94FA2AE4F7F2640954DFA1 /* planet_saturn.webp */,
+				560C7377ED3AD9D21F66CCC3 /* planet_uranus.webp */,
+				BF2EF52B4414451FA2041873 /* planet_venus.webp */,
+			);
+			name = "drawable-nodpi";
+			path = "../orrery/src/main/res/drawable-nodpi";
+			sourceTree = "<group>";
+		};
+		87591B3A495B081B8961977B /* environments */ = {
+			isa = PBXGroup;
+			children = (
+				5BAA0AB20F6D46768F48BB44 /* starfield.glb */,
+			);
+			name = environments;
+			path = ../orrery/src/main/assets/environments;
+			sourceTree = "<group>";
+		};
+		C5C07A8FC5BE0545B6A681B7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				548DC4F2EC3AE824E69609C1 /* Orrery.app */,
+				5276D3C95128677BC8D26E29 /* OrreryTests.xctest */,
+				83F6376AB40D866F2BBD46E8 /* OrreryUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3936B8DCC70C7E2256D10CAB /* OrreryTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CD8693553646F1FED0C274FD /* Build configuration list for PBXNativeTarget "OrreryTests" */;
+			buildPhases = (
+				2BE36585622C82CE012AB485 /* Sources */,
+				97A5B5F89609ABEE6F133779 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				79DAFC1A1957B0C6B82A422C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				199290FAB9FF6C78ACB0F4C4 /* OrreryTests */,
+			);
+			name = OrreryTests;
+			packageProductDependencies = (
+			);
+			productName = OrreryTests;
+			productReference = 5276D3C95128677BC8D26E29 /* OrreryTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		97385F310A6FA467CADFDD31 /* Orrery */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 412BB37B90EA5CEF82456930 /* Build configuration list for PBXNativeTarget "Orrery" */;
+			buildPhases = (
+				9EE901E68A41A75370EE6757 /* Sources */,
+				A38BBA7A3AF15AEB811859B1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				17864FB3FBA9662F401A9316 /* Orrery */,
+			);
+			name = Orrery;
+			packageProductDependencies = (
+			);
+			productName = Orrery;
+			productReference = 548DC4F2EC3AE824E69609C1 /* Orrery.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F8FB8CBD1F1C6443E86D8090 /* OrreryUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 036A998FB5CB7D76A481050F /* Build configuration list for PBXNativeTarget "OrreryUITests" */;
+			buildPhases = (
+				6BB863E0544224638157952D /* Sources */,
+				095798448CFEA57566067967 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8F1341E4DADB995B21115BA3 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				9510756BACDB8FE0B7F39816 /* OrreryUITests */,
+			);
+			name = OrreryUITests;
+			packageProductDependencies = (
+			);
+			productName = OrreryUITests;
+			productReference = 83F6376AB40D866F2BBD46E8 /* OrreryUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2CD8FBA97F0C656DFD9E9E48 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					F8FB8CBD1F1C6443E86D8090 = {
+						TestTargetID = 97385F310A6FA467CADFDD31;
+					};
+				};
+			};
+			buildConfigurationList = 6BAFD6A1A3C95EB5AE4E8688 /* Build configuration list for PBXProject "Orrery" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 589AF1B2FD7D75FFE422FED1;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C5C07A8FC5BE0545B6A681B7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				97385F310A6FA467CADFDD31 /* Orrery */,
+				3936B8DCC70C7E2256D10CAB /* OrreryTests */,
+				F8FB8CBD1F1C6443E86D8090 /* OrreryUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		095798448CFEA57566067967 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		97A5B5F89609ABEE6F133779 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A38BBA7A3AF15AEB811859B1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BFF06E91A813932D5DE51D69 /* earth.glb in Resources */,
+				239242EEA98461026372BE90 /* jupiter.glb in Resources */,
+				7902089A72C3E879D203C194 /* mars.glb in Resources */,
+				81234D2293386D2169F40E62 /* mercury.glb in Resources */,
+				485AB57FA96847C7BCD3F7FE /* neptune.glb in Resources */,
+				795461AE2200121AC76C024B /* planet_earth.webp in Resources */,
+				7567B2AF268324900EFEFDC9 /* planet_jupiter.webp in Resources */,
+				664F2E3470122092284A7E36 /* planet_mars.webp in Resources */,
+				2AC3B4E5B8079096A32C9856 /* planet_mercury.webp in Resources */,
+				F789A1F9D278B7F0E2E770FC /* planet_neptune.webp in Resources */,
+				A5641399BCDF0D8A968A38CB /* planet_saturn.webp in Resources */,
+				17338B0578238B81DAB36E57 /* planet_uranus.webp in Resources */,
+				C2AEF5400D14FF831B74B481 /* planet_venus.webp in Resources */,
+				38AD1A14D30FD5DF431D05BC /* saturn.glb in Resources */,
+				B37E676D515800CF2DE41B6E /* starfield.glb in Resources */,
+				29CBB19C3623619103A1743F /* uranus.glb in Resources */,
+				1CD76C940E74D984142402E2 /* venus.glb in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2BE36585622C82CE012AB485 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6BB863E0544224638157952D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9EE901E68A41A75370EE6757 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		79DAFC1A1957B0C6B82A422C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 97385F310A6FA467CADFDD31 /* Orrery */;
+			targetProxy = E3DE7E950AA1F4FE1D686AB4 /* PBXContainerItemProxy */;
+		};
+		8F1341E4DADB995B21115BA3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 97385F310A6FA467CADFDD31 /* Orrery */;
+			targetProxy = 11C361ABA9373DB157D3E86B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1B81A09E33FD682EA8516991 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.orrery.OrreryTests;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Orrery.app/Orrery";
+			};
+			name = Release;
+		};
+		43DC64450F353977DE246FFD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Orrery;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.orrery;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+			};
+			name = Release;
+		};
+		65B330EDED63A87214B4C750 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = xros;
+				SUPPORTED_PLATFORMS = "xros xrsimulator";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		72E622C4FDEEADBF7A46741B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.orrery.OrreryUITests;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+				TEST_TARGET_NAME = Orrery;
+			};
+			name = Release;
+		};
+		A082F6480040801E48A5BD5D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Orrery;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.orrery;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+			};
+			name = Debug;
+		};
+		A9A52EBF11162182368DE608 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.orrery.OrreryTests;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Orrery.app/Orrery";
+			};
+			name = Debug;
+		};
+		B045BC502D14EC5789F79568 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.orrery.OrreryUITests;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+				TEST_TARGET_NAME = Orrery;
+			};
+			name = Debug;
+		};
+		CF9A7202F307AFFBB898CEF5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = xros;
+				SUPPORTED_PLATFORMS = "xros xrsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		036A998FB5CB7D76A481050F /* Build configuration list for PBXNativeTarget "OrreryUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B045BC502D14EC5789F79568 /* Debug */,
+				72E622C4FDEEADBF7A46741B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		412BB37B90EA5CEF82456930 /* Build configuration list for PBXNativeTarget "Orrery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A082F6480040801E48A5BD5D /* Debug */,
+				43DC64450F353977DE246FFD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6BAFD6A1A3C95EB5AE4E8688 /* Build configuration list for PBXProject "Orrery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CF9A7202F307AFFBB898CEF5 /* Debug */,
+				65B330EDED63A87214B4C750 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CD8693553646F1FED0C274FD /* Build configuration list for PBXNativeTarget "OrreryTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A9A52EBF11162182368DE608 /* Debug */,
+				1B81A09E33FD682EA8516991 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2CD8FBA97F0C656DFD9E9E48 /* Project object */;
+}
