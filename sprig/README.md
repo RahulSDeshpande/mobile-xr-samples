@@ -5,6 +5,10 @@ Jetpack XR, SceneCore and Compose for XR.
 
 <img src="docs/room.jpg" alt="A living room with a virtual cactus and echeveria on the coffee table, a snake plant and a monstera on the floor, and a panel to pick plants from" width="900">
 
+<div align="center">
+<img src="docs/growing.gif" alt="Picking a cactus, pinching a spot on the coffee table, watering it until it is fully grown, then doing the same with a monstera on the floor" width="600">
+</div>
+
 ## What you can do
 
 | Point at a real table | Watch it grow |
@@ -32,9 +36,9 @@ Under `src/main/java/dev/sprig`:
 ## How a pinch becomes a spot on the table
 
 1. ARCore reports each surface as a plane: a centre, a size and an outline.
-2. `SurfacePicker` lays a see-through panel on it. A panel is an ordinary Android view, so the
+2. `SurfacePicker` lays a see-through panel on it. A panel takes ordinary Compose content, so the
    system's own pointer works on it and there is no ray casting to write.
-3. A pinch on the view gives a position in metres from the plane's centre, and the plane turns that
+3. A pinch on the panel gives a position in metres from the plane's centre, and the plane turns that
    into an anchor.
 4. `persist()` gives the anchor a name. Sprig saves the name, the kind of plant and its size, and
    loads the anchor by that name the next time.
@@ -50,10 +54,13 @@ Sprig asks for `SCENE_UNDERSTANDING_COARSE`, which is all it needs to find surfa
 
 ## Test
 
-    ./gradlew :sprig:testDebugUnitTest
+    ./gradlew :sprig:testDebugUnitTest          # JVM
+    ./gradlew :sprig:connectedDebugAndroidTest  # on an XR emulator or headset
 
-The unit tests cover the garden and the outlines of surfaces. Sensing, placing and restarting were
-checked by hand on the emulator.
+The device tests need a room with a table in it, such as the emulator's. They pinch a spot on the
+table and check that the plant stands right there, that a pinch beside the table does nothing, and
+that the plant is in the same place after a restart. Each test runs in a process of its own, which is
+what makes the restart real.
 
 ## Things we ran into
 
@@ -61,10 +68,12 @@ Seen with ARCore for Jetpack XR 1.0.0 on the headset emulator:
 
 - **Outlines aren't always convex**, although the documentation says so. The round table's corners
   come in no useful order, and the floor bends around a wall. `Outline` copes with both.
-- **An anchor that was detached can't be loaded again** until the app restarts, so `Room` keeps every
-  anchor in use.
 - **`Anchor.unpersist` throws `IllegalStateException`** for a name it doesn't know, not the
-  `AnchorInvalidUuidException` it documents.
+  `AnchorInvalidUuidException` it documents. The 1.1 alpha fixes that.
+- **Closing the activity empties the scene first.** Taking an entity out of it afterwards throws, so
+  `leaveScene` expects that.
+- **An entity on an anchor starts at the origin** and moves to its spot a moment later, even though
+  its `AnchorSpace` already says `ANCHORED`.
 - **Surfaces sit a few centimetres to the left** of the furniture in the emulator's picture. Plants
   land where the ring is, so this looks like the emulator and not the app.
 

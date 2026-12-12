@@ -5,6 +5,8 @@ SceneCore. Pick a planet and it floats in front of you, tilted and turning on it
 
 <img src="docs/saturn.png" alt="Saturn in a starfield, between a list of planets and a panel of facts" width="900">
 
+There is also a [version for Apple Vision Pro](../orrery-visionos) that uses the same models.
+
 ## What you can do
 
 | In your room | At true scale |

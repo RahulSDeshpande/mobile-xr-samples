@@ -2,30 +2,35 @@
 
 # Mobile XR samples
 
-Three small, complete Android XR apps. One fills a room, one furnishes it, and one fits in the corner
-of your eye.
+Three small, complete apps for Android XR. One fills a room, one furnishes it, and one fits in the
+corner of your eye. The first also comes in a version for Apple Vision Pro.
 
 <img src="docs/banner.png" alt="Left: Saturn floating between curved panels in a starfield. Middle: a virtual cactus on a real table, with a snake plant and a monstera on the floor. Right: a recipe step with a running timer on display glasses." width="900">
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
 ![Android XR](https://img.shields.io/badge/Android_XR-3DDC84?logo=android&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?logo=jetpackcompose&logoColor=white)
+![visionOS](https://img.shields.io/badge/visionOS-000000?logo=apple&logoColor=white)
 
 </div>
 
 | | [Orrery](orrery) | [Sprig](sprig) | [Mise](mise) |
 |---|---|---|---|
 | **What** | Planets you can walk around | Houseplants on your real furniture | A recipe while your hands are busy |
-| **Runs on** | XR headsets, and phones and tablets in 2D | XR headsets | Display glasses paired with a phone |
-| **Built with** | Compose for XR, SceneCore | ARCore for Jetpack XR, SceneCore, Compose for XR | Compose Glimmer, Jetpack Projected |
+| **Runs on** | Android XR headsets, phones and tablets in 2D, and [Vision Pro](orrery-visionos) | Android XR headsets | Display glasses paired with a phone |
+| **Built with** | Compose for XR, SceneCore; SwiftUI, RealityKit | ARCore for Jetpack XR, SceneCore, Compose for XR | Compose Glimmer, Jetpack Projected |
 | **You control it with** | Gaze and pinch | Gaze and pinch | Taps and swipes on the temple, or your voice |
 
-All three run on emulators, so you can try them without owning a headset or glasses.
+All of them run on emulators, so you can try them without owning a headset or glasses.
 
 ## Orrery
 
 Pick a planet and it floats in your living room, tilted and turning on its own axis. Swap the room
 for a starfield, or put Earth beside it at true scale.
+
+<div align="center">
+<img src="orrery/docs/tour.gif" alt="Earth turning in a living room, then Saturn, then a starfield, then Neptune beside Earth" width="640">
+</div>
 
 <img src="orrery/docs/earth-room.png" alt="Earth floating in a living room between a list of planets and a panel of facts" width="49%"> <img src="orrery/docs/compare.png" alt="Neptune and Earth side by side at true scale" width="49%">
 
@@ -34,12 +39,26 @@ custom environments, and one app that works in Full Space, Home Space and on a p
 
 **[Read more about Orrery →](orrery)**
 
+### The same app on Vision Pro
+
+The same planets, read from the very same model files, built the way visionOS likes it: a volume with
+glass panels around it, and a starfield you step into.
+
+<img src="orrery-visionos/docs/room.jpg" alt="Saturn in a volume in a living room, with a list of planets on its left and facts on its right" width="49%"> <img src="orrery-visionos/docs/compare.jpg" alt="Neptune and Earth at true scale among the stars" width="49%">
+
+Worth a look in the code: a small glTF reader for RealityKit, ornaments around a volume, and an entity
+component system that turns the planets.
+
+**[Read more about Orrery for Vision Pro →](orrery-visionos)**
+
 ## Sprig
 
 Pick a plant, point at a table or the floor, and pinch to put it down. It stays on that spot when you
 walk around it, and it is still there when you open the app again. Pinch it to water it, and it grows.
 
-<img src="sprig/docs/room.jpg" alt="A living room with a virtual cactus and echeveria on the coffee table, a snake plant and a monstera on the floor, and a panel to pick plants from" width="900">
+<div align="center">
+<img src="sprig/docs/growing.gif" alt="Picking a cactus, pinching a spot on the coffee table, watering it until it is fully grown, then doing the same with a monstera on the floor" width="600">
+</div>
 
 Worth a look in the code: finding real tables and floors, pinching an exact spot on them, anchors that
 outlive the app, and growing one part of a glTF model while the rest stays as it is.
@@ -66,13 +85,15 @@ timers that survive deep sleep and a killed process.
 
 ## Getting started
 
-One Gradle project, one module per app:
+The Android apps are one Gradle project with one module per app. The Vision Pro app is an Xcode
+project beside them:
 
     mobile-xr-samples
     ├── orrery    headset app
     ├── sprig     headset app that senses the room
     ├── mise      glasses and phone app
-    └── gradle    shared versions
+    ├── gradle    shared versions
+    └── orrery-visionos    Vision Pro app, opens in Xcode
 
 Open the folder in Android Studio and pick `orrery`, `sprig` or `mise` from the run menu, or use the
 command line:
@@ -103,7 +124,7 @@ command line with `avdmanager`, and go in the device's `config.ini`.
 
 ## Good to know
 
-These are samples for learning, tested on emulators and not yet on real devices. Compose for XR is a
+These are samples for learning, tested on emulators and simulators, not yet on real devices. Compose for XR is a
 release candidate here, and Glimmer and Projected are alphas, so expect their APIs to move.
 
 ## License
