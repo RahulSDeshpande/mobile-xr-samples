@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orrery</string>
+
+    <string name="planets">Planets</string>
+    <string name="size">Size</string>
+    <string name="spin">Spin</string>
+    <string name="compare_with_earth">Compare with Earth</string>
+    <string name="model_failed">The 3D model could not be loaded.</string>
+
+    <string name="backdrop_room">Room</string>
+    <string name="backdrop_stars">Stars</string>
+    <string name="backdrop_system">System</string>
+    <string name="backdrop_failed">The starfield could not be loaded.</string>
+    <string name="enter_full_space">View in 3D</string>
+    <string name="exit_full_space">Exit 3D</string>
+
+    <string name="fact_diameter">Diameter</string>
+    <string name="fact_distance">Distance from Sun</string>
+    <string name="fact_rotation">Rotation</string>
+    <string name="fact_year">Year</string>
+    <string name="fact_tilt">Axial tilt</string>
+    <string name="fact_gravity">Gravity</string>
+    <string name="value_diameter">%1$s km</string>
+    <string name="value_distance">%1$s million km</string>
+    <string name="value_hours">%1$s hours</string>
+    <string name="value_days">%1$s Earth days</string>
+    <string name="value_years">%1$s Earth years</string>
+    <string name="value_retrograde">%1$s, backwards</string>
+    <string name="value_tilt">%1$s°</string>
+    <string name="value_gravity">%1$s m/s²</string>
+
+    <string name="mercury">Mercury</string>
+    <string name="venus">Venus</string>
+    <string name="earth">Earth</string>
+    <string name="mars">Mars</string>
+    <string name="jupiter">Jupiter</string>
+    <string name="saturn">Saturn</string>
+    <string name="uranus">Uranus</string>
+    <string name="neptune">Neptune</string>
+
+    <string name="mercury_summary">The smallest planet and the fastest, circling the Sun in 88 days. With almost no air to hold heat, its surface swings between 430 °C and −180 °C.</string>
+    <string name="venus_summary">A thick carbon dioxide atmosphere traps so much heat that Venus is hotter than Mercury. It turns backwards, and one turn takes longer than its year.</string>
+    <string name="earth_summary">The only world known to have liquid water standing on its surface, and the only one known to host life.</string>
+    <string name="mars_summary">Iron oxide dust gives Mars its colour. It has the tallest volcano in the solar system, Olympus Mons, and ice caps at both poles.</string>
+    <string name="jupiter_summary">More than twice as massive as all the other planets combined. The Great Red Spot is a storm wider than Earth.</string>
+    <string name="saturn_summary">Its rings are mostly water ice, hundreds of thousands of kilometres across and typically only about ten metres thick. Saturn is less dense than water.</string>
+    <string name="uranus_summary">Uranus lies on its side, so each pole gets decades of sunlight followed by decades of dark. Methane gives it its pale blue-green colour.</string>
+    <string name="neptune_summary">The most distant planet and the windiest, with gusts above 2,000 km/h. It was found in 1846 by calculation before anyone identified it in a telescope.</string>
+</resources>
