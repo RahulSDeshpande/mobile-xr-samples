@@ -105,15 +105,16 @@ private fun PlantRoom(session: Session, room: Room, viewModel: GardenViewModel) 
     }
 
     val carried = holding
-    val surfaces by remember(room, carried) { carried?.let { room.surfaces(it.surface) } ?: flowOf(emptyList()) }
-        .collectAsStateWithLifecycle(emptyList())
+    // Null until the room has answered, which is not the same as finding nothing.
+    val surfaces by remember(room, carried) { carried?.let { room.surfaces(it.surface) } ?: flowOf(null) }
+        .collectAsStateWithLifecycle(null)
     var isPlacing by remember { mutableStateOf(false) }
     var lastTryFailed by remember(carried) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     // Light up every surface that suits the plant, until the user pinches one of them.
     if (carried != null) {
-        surfaces.forEach { plane ->
+        surfaces.orEmpty().forEach { plane ->
             key(plane) {
                 SurfacePicker(session, plane, stringResource(carried.title)) { offset ->
                     if (isPlacing) return@SurfacePicker
@@ -133,7 +134,7 @@ private fun PlantRoom(session: Session, room: Room, viewModel: GardenViewModel) 
         if (carried != null) {
             Carrying(
                 species = carried,
-                isSurfaceFound = surfaces.isNotEmpty(),
+                isSurfaceFound = surfaces?.isEmpty() != true,
                 lastTryFailed = lastTryFailed,
                 onCancel = { viewModel.hold(null) },
             )
