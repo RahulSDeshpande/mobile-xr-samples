@@ -89,3 +89,10 @@ command line with `avdmanager`, and go in the device's `config.ini`.
 
 These are samples for learning, tested on emulators and not yet on real devices. Compose for XR is a
 release candidate here, and Glimmer and Projected are alphas, so expect their APIs to move.
+
+## License
+
+[Apache License 2.0](LICENSE). Use the code as you like, and keep the notice.
+
+Google's [XR samples](https://github.com/android/xr-samples) and
+[XR codelabs](https://github.com/android/xr-codelabs) were the reference for how the APIs fit together.
