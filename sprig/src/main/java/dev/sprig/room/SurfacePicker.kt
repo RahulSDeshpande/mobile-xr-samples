@@ -1,20 +1,35 @@
 package dev.sprig.room
 
-import android.annotation.SuppressLint
-import android.content.Context
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.Path
-import android.view.MotionEvent
-import android.view.View
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCompositionContext
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntSize
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.savedstate.compose.LocalSavedStateRegistryOwner
+import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import androidx.xr.arcore.Plane
 import androidx.xr.runtime.Session
 import androidx.xr.runtime.math.FloatSize2d
@@ -43,21 +58,17 @@ private const val LIFT_METRES = 0.005f
  */
 @Composable
 fun SurfacePicker(session: Session, plane: Plane, description: String, onPick: (Vector3) -> Unit) {
-    val context = LocalContext.current
     val state by plane.state.collectAsStateWithLifecycle()
-    val currentOnPick by rememberUpdatedState(onPick)
-
-    val view = remember(plane) { GridView(context) { currentOnPick(it) } }
-    val panel = remember(plane) {
-        PanelEntity.create(session, view, pixelsFor(state.extents), "surface").apply {
-            // Rounded by default, which would cut off the corners of the room.
-            cornerRadius = 0f
-        }
+    val panel = rememberPanel(session, state.extents) {
+        SurfaceGrid(
+            size = state.extents,
+            outline = remember(state.vertices) { Outline.of(state.vertices) },
+            description = description,
+            onPick = { onPick(Vector3(it.x, 0f, it.y)) },
+        )
     }
 
-    LaunchedEffect(view, state.vertices) { view.outline = Outline.of(state.vertices) }
     LaunchedEffect(panel, state.extents) {
-        view.surface = state.extents
         panel.sizeInPixels = pixelsFor(state.extents)
         // A panel's pixels have a fixed size in the room. Stretch them to cover the surface.
         panel.setScale(state.extents.width / panel.size.width)
@@ -68,12 +79,46 @@ fun SurfacePicker(session: Session, plane: Plane, description: String, onPick: (
         val center = scene.perceptionSpace.transformPoseTo(state.centerPose, scene.activitySpace)
         panel.setPose(center.compose(LYING_FLAT))
     }
-    LaunchedEffect(panel, description) { panel.contentDescription = description }
+}
 
+/**
+ * A panel that Compose for XR doesn't lay out, because the room decides where it goes. It leaves the
+ * scene together with this composable.
+ */
+@Composable
+private fun rememberPanel(
+    session: Session,
+    size: FloatSize2d,
+    content: @Composable () -> Unit,
+): PanelEntity {
+    val context = LocalContext.current
+    val composition = rememberCompositionContext()
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val savedStateOwner = LocalSavedStateRegistryOwner.current
+    val currentContent by rememberUpdatedState(content)
+
+    val view = remember {
+        ComposeView(context).apply {
+            setParentCompositionContext(composition)
+            setViewTreeLifecycleOwner(lifecycleOwner)
+            setViewTreeSavedStateRegistryOwner(savedStateOwner)
+            setContent { currentContent() }
+        }
+    }
+    val panel = remember {
+        PanelEntity.create(session, view, pixelsFor(size), "surface").apply {
+            // Rounded by default, which would cut off the corners of the room.
+            cornerRadius = 0f
+        }
+    }
     DisposableEffect(panel) {
         panel.parent = session.scene.activitySpace
-        onDispose { panel.parent = null }
+        onDispose {
+            panel.leaveScene()
+            view.disposeComposition()
+        }
     }
+    return panel
 }
 
 /** A panel faces +Z and a plane faces +Y. This turns the panel's face up. */
@@ -88,88 +133,76 @@ private fun pixelsFor(extents: FloatSize2d): IntSize2d {
     )
 }
 
-/** A grid of dots across the surface, and a ring under the pointer. */
-@SuppressLint("ViewConstructor")
-private class GridView(context: Context, private val onPick: (Vector3) -> Unit) : View(context) {
-    var surface = FloatSize2d(1f, 1f)
-        set(value) {
-            field = value
-            layOutGrid()
+/**
+ * A grid of dots across the surface, and a ring under the pointer.
+ *
+ * @param size of the rectangle around the surface, in metres. The surface itself may be round.
+ */
+@Composable
+private fun SurfaceGrid(
+    size: FloatSize2d,
+    outline: Outline,
+    description: String,
+    onPick: (Vector2) -> Unit,
+) {
+    // In metres from the centre, or null when the user isn't pointing at the surface.
+    var pointer by remember { mutableStateOf<Vector2?>(null) }
+    val currentOnPick by rememberUpdatedState(onPick)
+    val edge = remember(outline) { outline.toPath() }
+    val dots = remember(size, outline) { dotsOn(size, outline) }
+
+    Canvas(
+        Modifier
+            .fillMaxSize()
+            .semantics {
+                contentDescription = description
+                // Accessibility services have no position to offer, so use the middle.
+                onClick { onPick(Vector2.Zero); true }
+            }
+            .pointerInput(size, outline) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val at = event.changes.first().position.onSurface(this.size, size)
+                        pointer = at.takeIf { event.type != PointerEventType.Exit && it in outline }
+                        if (event.type == PointerEventType.Release) pointer?.let { currentOnPick(it) }
+                    }
+                }
+            },
+    ) {
+        val metre = this.size.width / size.width
+        // Draw in metres around the centre.
+        withTransform({
+            translate(center.x, center.y)
+            scale(metre, metre, pivot = Offset.Zero)
+        }) {
+            val line = Stroke(width = maxOf(0.006f, 1.5f / metre))
+            drawPath(edge, Glow)
+            drawPath(edge, Chalk, style = line)
+            dots.forEach { drawCircle(Chalk, radius = maxOf(0.004f, 1f / metre), center = it, alpha = 0.8f) }
+            pointer?.let { drawCircle(Chalk, radius = 0.08f, center = Offset(it.x, it.y), style = line) }
         }
-
-    /** The panel is a rectangle, but the surface on it may be round. */
-    var outline = Outline.Empty
-        set(value) {
-            field = value
-            layOutGrid()
-        }
-
-    /** In metres from the centre, or null when the user isn't pointing at the surface. */
-    private var pointer: Vector2? = null
-        set(value) {
-            field = value
-            invalidate()
-        }
-
-    private val edge = Path()
-    private var dots = emptyList<Vector2>()
-    private val glow = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x4D4FBF74 }
-    private val dot = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xCCF2FFF0.toInt() }
-    private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFFF2FFF0.toInt()
-        style = Paint.Style.STROKE
     }
+}
 
-    private fun layOutGrid() {
-        edge.rewind()
-        outline.corners.forEachIndexed { i, corner ->
-            if (i == 0) edge.moveTo(corner.x, corner.y) else edge.lineTo(corner.x, corner.y)
-        }
-        edge.close()
+private val Glow = Color(0x4D4FBF74)
+private val Chalk = Color(0xFFF2FFF0)
 
-        val spacing = if (maxOf(surface.width, surface.height) > 3f) 0.25f else 0.1f
-        val columns = (surface.width / 2 / spacing).toInt()
-        val rows = (surface.height / 2 / spacing).toInt()
-        dots = (-columns..columns)
-            .flatMap { column -> (-rows..rows).map { row -> Vector2(column * spacing, row * spacing) } }
-            .filter { it in outline }
-        invalidate()
+private fun Offset.onSurface(panel: IntSize, surface: FloatSize2d) =
+    Vector2((x / panel.width - 0.5f) * surface.width, (y / panel.height - 0.5f) * surface.height)
+
+private fun Outline.toPath() = Path().apply {
+    corners.forEachIndexed { i, corner ->
+        if (i == 0) moveTo(corner.x, corner.y) else lineTo(corner.x, corner.y)
     }
+    close()
+}
 
-    override fun onDraw(canvas: Canvas) {
-        // From here on, draw in metres around the centre.
-        canvas.translate(width / 2f, height / 2f)
-        canvas.scale(width / surface.width, height / surface.height)
-        val pixel = surface.width / width
-
-        canvas.drawPath(edge, glow)
-        line.strokeWidth = maxOf(0.006f, 1.5f * pixel)
-        canvas.drawPath(edge, line)
-
-        dots.forEach { canvas.drawCircle(it.x, it.y, maxOf(0.004f, pixel), dot) }
-        pointer?.let { canvas.drawCircle(it.x, it.y, 0.08f, line) }
-    }
-
-    override fun onHoverEvent(event: MotionEvent): Boolean {
-        pointer = if (event.actionMasked == MotionEvent.ACTION_HOVER_EXIT) null else event.onSurface()
-        return true
-    }
-
-    override fun onTouchEvent(event: MotionEvent): Boolean {
-        pointer = event.onSurface()
-        if (event.actionMasked == MotionEvent.ACTION_UP && pointer != null) performClick()
-        return true
-    }
-
-    override fun performClick(): Boolean {
-        super.performClick()
-        // Without a pointer, such as from an accessibility service, use the middle.
-        val at = pointer ?: Vector2.Zero
-        onPick(Vector3(at.x, 0f, at.y))
-        return true
-    }
-
-    private fun MotionEvent.onSurface(): Vector2? =
-        Vector2((x / width - 0.5f) * surface.width, (y / height - 0.5f) * surface.height)
-            .takeIf { it in outline }
+private fun dotsOn(size: FloatSize2d, outline: Outline): List<Offset> {
+    val spacing = if (maxOf(size.width, size.height) > 3f) 0.25f else 0.1f
+    val columns = (size.width / 2 / spacing).toInt()
+    val rows = (size.height / 2 / spacing).toInt()
+    return (-columns..columns)
+        .flatMap { column -> (-rows..rows).map { row -> Offset(column * spacing, row * spacing) } }
+        .filter { Vector2(it.x, it.y) in outline }
 }

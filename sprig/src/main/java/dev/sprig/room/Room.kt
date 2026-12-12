@@ -31,10 +31,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 class Room private constructor(private val session: Session) {
     private val planes = Plane.subscribe(session)
 
-    /**
-     * Anchors in use, by the name the system gave them. They stay here until the plant is gone,
-     * because an anchor that was let go can't be loaded again until the app restarts.
-     */
+    /** Anchors in use, by the name the system gave them. They stay here until the plant is gone. */
     private val anchors = mutableMapOf<UUID, Anchor>()
 
     /** The tables, or the floor, found so far. */

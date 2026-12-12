@@ -108,7 +108,5 @@ private class PlacedModel(
         entity.contentDescription = text
     }
 
-    fun takeDown() {
-        entity.parent = null
-    }
+    fun takeDown() = entity.leaveScene()
 }
