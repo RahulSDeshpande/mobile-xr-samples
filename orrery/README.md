@@ -59,4 +59,5 @@ procedural impressions, not maps. Planet figures come from NASA's Planetary Fact
 
 In Compose for XR 1.0.0-rc01, a `SpatialPanel` that hosts an `Orbiter` is never released once its
 `Subspace` leaves composition. `OrreryApp` therefore keeps one `Subspace` composed for the life of
-the activity, and `switchingSpacesDoesNotLeakPanels` guards it.
+the activity, and `switchingSpacesDoesNotLeakPanels` guards it. Reported to Google as
+[issue 596321380](https://issuetracker.google.com/issues/596321380).
