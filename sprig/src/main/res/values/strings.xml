@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sprig</string>
+
+    <string name="pick_a_plant">Pick a plant</string>
+    <string name="for_table">For a table</string>
+    <string name="for_floor">For the floor</string>
+    <string name="place_on_table">Point at a table and pinch to put it down.</string>
+    <string name="place_on_floor">Point at the floor and pinch to put it down.</string>
+    <string name="no_table_yet">No table found yet. Look around the room slowly.</string>
+    <string name="no_floor_yet">The floor hasn\'t been found yet. Look down and around slowly.</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="your_plants">Your plants</string>
+    <string name="none_yet">Plants you put down stay where they are, even after you close Sprig.</string>
+    <string name="pinch_to_water">Pinch a plant to water it.</string>
+    <string name="growth">Size %1$d of %2$d</string>
+    <string name="fully_grown">Fully grown</string>
+    <string name="not_here">Not in this room</string>
+    <string name="water">Water</string>
+    <string name="remove">Remove</string>
+    <string name="place_failed">That spot can\'t be remembered right now. Try another one.</string>
+
+    <string name="why_permission">Sprig needs to find your tables and floor to put plants on them.</string>
+    <string name="allow">Find my furniture</string>
+    <string name="open_settings">Allow it in Settings</string>
+    <string name="not_supported">This device can\'t sense the room, so plants have nowhere to stand.</string>
+    <string name="needs_room">Sprig puts plants on your real furniture, so it needs the whole room.</string>
+    <string name="open_in_3d">Open in 3D</string>
+
+    <string name="snake_plant">Snake plant</string>
+    <string name="cactus">Cactus</string>
+    <string name="monstera">Monstera</string>
+    <string name="echeveria">Echeveria</string>
+</resources>
