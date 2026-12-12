@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mise</string>
+
+    <!-- Both -->
+    <string name="start_timer">Start timer</string>
+    <string name="resume_timer">Resume</string>
+    <string name="pause_timer">Pause</string>
+    <string name="restart_timer">Start again</string>
+    <string name="times_up">Time\'s up</string>
+
+    <!-- Notifications -->
+    <string name="channel_running">Running timers</string>
+    <string name="channel_finished">Finished timers</string>
+    <string name="then_timers">Then %1$s</string>
+
+    <!-- Glasses -->
+    <string name="pick_recipe">What are we cooking?</string>
+    <string name="minutes">%1$d minutes</string>
+    <string name="step_of">Step %1$d of %2$d</string>
+    <string name="step_and_timer">%1$s · %2$s %3$s</string>
+    <string name="timer_finished">%1$s: time\'s up</string>
+    <string name="listening">Listening</string>
+    <string name="next">Next</string>
+    <string name="back">Back</string>
+    <string name="speak">Speak</string>
+    <string name="cancel">Cancel</string>
+    <string name="finish">Finish</string>
+
+    <!-- Phone -->
+    <string name="recipes">Recipes</string>
+    <string name="recipe_summary">Serves %1$d · %2$d minutes · %3$d steps</string>
+    <string name="cooking_now">Cooking now</string>
+    <string name="ingredients_for">Ingredients for %1$d</string>
+    <string name="to_taste">to taste</string>
+    <string name="steps">Steps</string>
+    <string name="end_cooking">End cooking</string>
+    <string name="glasses_not_connected">Connect display glasses to see steps hands-free.</string>
+    <string name="show_on_glasses">Show on glasses</string>
+    <string name="hide_from_glasses">Stop showing on glasses</string>
+    <string name="replace_title">Cook %1$s?</string>
+    <string name="replace_body">This ends %1$s and its timers.</string>
+    <string name="replace_confirm">Switch recipe</string>
+    <string name="replace_dismiss">Keep cooking</string>
+</resources>
