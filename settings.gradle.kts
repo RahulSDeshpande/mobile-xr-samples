@@ -20,3 +20,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "mobile-xr-samples"
+include(":orrery")
