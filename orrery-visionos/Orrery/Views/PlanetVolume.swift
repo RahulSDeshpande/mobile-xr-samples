@@ -26,6 +26,9 @@ struct PlanetVolume: View {
             }
             .gesture(turning)
         }
+        // A volume can only be resized within the range that its content asks for.
+        .frame(minWidth: 560, maxWidth: 1600, minHeight: 450, maxHeight: 1300)
+        .frame(minDepth: 450, maxDepth: 1300)
         .overlay {
             if stage.failed.contains(model.planet) {
                 Text("The 3D model could not be loaded.").padding().glassBackgroundEffect()

@@ -10,6 +10,7 @@ struct OrreryApp: App {
             PlanetVolume().environment(model)
         }
         .windowStyle(.volumetric)
+        .windowResizability(.contentSize)
         .defaultSize(width: 0.62, height: 0.5, depth: 0.5, in: .meters)
 
         ImmersiveSpace(id: StarfieldView.id) {

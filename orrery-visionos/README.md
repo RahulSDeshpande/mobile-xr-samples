@@ -56,5 +56,5 @@ The models, portraits and starfield are not in this folder. The project takes th
 The unit tests read every model and check the true-scale layout. The UI tests pick planets, compare
 them, and step into the stars and back.
 
-Turning a planet by hand and resizing the volume are not covered, and have not been tried yet: Xcode's
-UI tests can't drag 3D content.
+Turning a planet by hand and resizing the volume are not covered: Xcode's UI tests can't drag 3D
+content, so try those yourself after a change.
