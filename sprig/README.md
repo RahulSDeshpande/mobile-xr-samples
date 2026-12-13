@@ -67,7 +67,8 @@ what makes the restart real.
 Seen with ARCore for Jetpack XR 1.0.0 on the headset emulator:
 
 - **Outlines aren't always convex**, although the documentation says so. The round table's corners
-  come in no useful order, and the floor bends around a wall. `Outline` copes with both.
+  come in no useful order, and the floor bends around a wall. `Outline` copes with both. Reported to
+  Google as [issue 596319581](https://issuetracker.google.com/issues/596319581).
 - **`Anchor.unpersist` throws `IllegalStateException`** for a name it doesn't know, not the
   `AnchorInvalidUuidException` it documents. The 1.1 alpha fixes that.
 - **Closing the activity empties the scene first.** Taking an entity out of it afterwards throws, so
