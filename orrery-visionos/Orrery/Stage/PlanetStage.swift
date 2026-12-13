@@ -77,9 +77,10 @@ final class PlanetStage {
         }
     }
 
-    /// Turns a globe by hand.
-    func turn(_ globe: Entity, by radians: Float) {
-        globe.components[SpinComponent.self]?.angle += radians
+    /// Turns a globe by hand. Its surface follows the fingers, however large the globe is.
+    func drag(_ globe: Entity, by metres: Float) {
+        let radius = globe.scale(relativeTo: nil).x / 2
+        globe.components[SpinComponent.self]?.angle += metres / radius
     }
 }
 

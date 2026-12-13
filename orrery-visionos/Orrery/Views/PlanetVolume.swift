@@ -5,7 +5,8 @@ import SwiftUI
 struct PlanetVolume: View {
     @Environment(AppModel.self) private var model
     @State private var stage = PlanetStage()
-    @State private var lastDrag: CGFloat = 0
+    /// How far the fingers had moved when the globe last turned, in metres.
+    @State private var lastDrag: Float = 0
 
     var body: some View {
         GeometryReader3D { geometry in
@@ -48,8 +49,9 @@ struct PlanetVolume: View {
         DragGesture(minimumDistance: 8)
             .targetedToAnyEntity()
             .onChanged { drag in
-                stage.turn(drag.entity, by: Float(drag.translation.width - lastDrag) / 200)
-                lastDrag = drag.translation.width
+                let moved = drag.convert(drag.translation3D, from: .local, to: .scene).x
+                stage.drag(drag.entity, by: moved - lastDrag)
+                lastDrag = moved
             }
             .onEnded { _ in lastDrag = 0 }
     }
